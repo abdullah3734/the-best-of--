@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Şarkı Şampiyonu Projesi - Ana Stil Dosyası
+   Tüm güncellemeleri içeren son versiyon.
+   ========================================================================== */
+
+/* --- Genel Ayarlar ve Değişkenler --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@400;700&display=swap');
+
+:root {
+    --dark-bg: #12121f;         /* Gece mavisi arka plan */
+    --primary-card-bg: #1e1e2f;  /* Kartların arka planı */
+    --accent-color: #00aaff;     /* Vurgu rengi - Saks mavisi */
+    --highlight-color: #00ffaa; /* Vurgu rengi 2 - Neon yeşili */
+    --text-color: #e0e0e0;       /* Genel metin rengi */
+    --title-font: 'Poppins', sans-serif;
+    --body-font: 'Lato', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden; /* Yatayda taşmayı engelle */
+}
+
+/* --- Ekran Geçişleri ve Gizleme --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- Genel Başlık Stili --- */
+h1 {
+    font-family: var(--title-font);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-color);
+}
+
+
+/* --- Başlangıç Ekranı Stilleri --- */
+#start-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+
+/* --- Buton Stilleri --- */
+button {
+    font-family: var(--title-font);
+    font-size: 1.1rem;
+    padding: 15px 30px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    background-color: transparent;
+    color: var(--accent-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0.5rem;
+}
+
+button:hover {
+    background-color: var(--accent-color);
+    color: var(--dark-bg);
+    box-shadow: 0 0 20px var(--accent-color);
+    transform: translateY(-5px);
+}
+
+
+/* --- Turnuva Ekranı Stilleri --- */
+#tournament-screen {
+    width: 100%;
+    max-width: 1000px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progress-bar {
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+    color: var(--highlight-color);
+    margin-bottom: 2rem;
+    padding: 10px 20px;
+    background-color: rgba(0, 255, 170, 0.1);
+    border-radius: 20px;
+    border: 1px solid var(--highlight-color);
+}
+
+.matchup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 2rem;
+}
+
+.vs {
+    font-family: var(--title-font);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    flex-shrink: 0; /* Daralmamasını sağlar */
+}
+
+/* --- Şarkı Kartları --- */
+.song-card {
+    background-color: var(--primary-card-bg);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 3rem 2rem;
+    width: 45%;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.song-card:hover {
+    transform: scale(1.05);
+    border-color: var(--highlight-color);
+    box-shadow: 0 0 25px var(--highlight-color);
+}
+
+
+/* --- Kazanan Ekranı Stilleri --- */
+#winner-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+#winner-screen h1 {
+    animation: fadeInDown 1s ease;
+}
+
+#winner-song {
+    font-family: var(--title-font);
+    font-size: 2rem;
+    background-color: var(--primary-card-bg);
+    padding: 2rem 4rem;
+    border-radius: 20px;
+    border: 2px solid var(--highlight-color);
+    box-shadow: 0 0 20px var(--highlight-color);
+    animation: fadeInUp 1s ease;
+}
+
+/* Kazanan Ekranı Söz Stili (Güncellendi) */
+.final-quote {
+    margin-top: 3rem;
+    font-size: 1.4rem;        /* Yazı boyutunu belirgin şekilde büyüttük */
+    font-style: normal;       /* İtalik stilini kaldırarak diğer yazılarla uyumlu hale getirdik */
+    color: var(--text-color); /* Rengi, sayfanın ana metin rengi olan #e0e0e0 ile aynı yaptık */
+    font-weight: 400;         /* Font kalınlığını normal olarak ayarladık */
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+
+/* --- Animasyonlar --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- Mobil Uyum (Responsive Tasarım) --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    #start-screen div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .matchup {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .song-card {
+        width: 100%;
+        padding: 2rem 1rem;
+        min-height: 120px;
+        font-size: 1.2rem;
+    }
+
+    .vs {
+        font-size: 2rem;
+        margin: 0.5rem 0;
+    }
+    
+    #winner-song {
+        font-size: 1.5rem;
+        padding: 1.5rem 2rem;
+        width: 90%;
+    }
+
+    .final-quote {
+       margin-top: 3rem;
+    font-size: 1.4rem;        /* Yazı boyutunu belirgin şekilde büyüttük */
+    font-style: normal;       /* İtalik stilini kaldırarak diğer yazılarla uyumlu hale getirdik */
+    color: var(--text-color); /* Rengi, sayfanın ana metin rengi olan #e0e0e0 ile aynı yaptık */
+    font-weight: 400;         /* Font kalınlığını normal olarak ayarladık */
+    max-width: 600px;
+    line-height: 1.7;
+    }
+}

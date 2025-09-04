@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Şarkı Şampiyonu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-screen">
+        <h1>🐠🍀💙🌌📚 Playlistinin Şampiyonunu Bul!</h1>
+        <div>
+            <button id="start-16">Mini Turnuva (16 Şarkı)</button>
+            <button id="start-32">Hızlı Turnuva (32 Şarkı)</button>
+            <button id="start-128">Normal Turnuva (128 Şarkı)</button>
+            <button id="start-full">🏆 Büyük Turnuva (Tüm Şarkılar)</button>
+        </div>
+    </div>
+
+    <div id="tournament-screen" class="hidden">
+        <div class="progress-bar">
+            <span id="round-name"></span> (<span id="match-info"></span>)
+        </div>
+        <div class="matchup">
+            <div class="song-card" id="song1"></div>
+            <div class="vs">VS</div>
+            <div class="song-card" id="song2"></div>
+        </div>
+    </div>
+
+   <div id="winner-screen" class="hidden">
+        <h1>🎉 Tebrikler Ecem! Senin Şampiyonun Belli Oldu! 🎉</h1>
+        <h2 id="winner-song"></h2>
+        <button id="restart">Yeni Turnuva Başlat</button>
+
+        <p class="final-quote">
+            "Yarın hatırımı sorsan ne olur? Bugün hevesimi kırdın bir kere :))))"
+        </p>
+        </div>
+    
+    <script src="songs.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
